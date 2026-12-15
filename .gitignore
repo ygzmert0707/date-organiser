@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+.playwright-cli/
+.playwright-mcp/
+.date-organiser/
+sites-hub/dist/
+sites-hub/dist-native/
+sites-hub/.openai/

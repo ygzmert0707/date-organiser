@@ -1,0 +1,23 @@
+import type { PlanningPreferences } from './planning-preferences';
+import type { DateScale } from './date-scale';
+export type { DateScale } from './date-scale';
+
+export const CATEGORIES = ['At home','Food','Outdoors','Culture','Entertainment','Travel','Other'] as const;
+export type Category = typeof CATEGORIES[number];
+export type Idea = {id:string;title:string;notes:string;category:Category;leadDays:number;durationDays:number;months:number[];scale?:DateScale;durationConfirmed?:true;createdAt:string;updatedAt?:string};
+export type IdeaSaveResult = 'created' | 'updated' | 'existing';
+export type Plan = {id:string;title:string;notes:string;date:string|null;done:boolean;createdAt:string;ideaId?:string;durationDays?:number;scale?:DateScale;suggestionIds?:string[];finalizedPlan?:FinalizedPlan};
+export type StoredPlan = Plan & { planRevision?: string; updatedAt?: string; calendarSequence?: number };
+export type Suggestion = {id:string;title:string;detail:string;ideaId:string|null;date:string|null;origin:'saved'|'inspired';model?:string;publishedOn?:string;scale?:DateScale;durationDays?:number;fixedDate?:boolean};
+export type DateCardSource = 'saved' | 'new';
+export type DateDeck = {source:DateCardSource|null;cards:DateCard[];index:number;pending:boolean;waitingForNext:boolean;readyAhead?:number};
+export type DateCard = {id:string;title:string;category:Category;ideaId:string|null;what:string;fit:string;start:string;model?:string;scale?:DateScale;durationDays?:number};
+export type PlanningPreferenceReview = { values: PlanningPreferences; requestText?: string; researchMode?: ResearchMode };
+export type PlanningPreferenceDecision = { values: PlanningPreferences; use: boolean; memoryRevision: number };
+export type ChatMessage = {id:string;role:'user'|'assistant';content:string;planId:string|null;chatId?:string;authorId?:string;model?:string;suggestion?:Suggestion;decision?:{title:string;date:string|null;notes?:string;scale?:DateScale;durationDays?:number};sources?:{title:string;url:string}[];missingQuestions?:string[];researched?:boolean;planningReady?:boolean;planningPreferenceReview?:PlanningPreferenceReview;planningPreferenceDecision?:PlanningPreferenceDecision;createdAt:string};
+export type FinalizedPlan = Pick<ChatMessage,'content'|'model'|'sources'> & {messageId:string};
+export type ChatThread = {id:string;title:string;createdAt:string};
+export type Member = {id:string;name:string;knownThrough:string|null;availableDates:string[]};
+export type ResearchMode = 'standard' | 'flex';
+export type ResearchJob = {id:string;planId:string;status:'pending'|'failed';createdAt:string;providerStatus?:'queued'|'in_progress';canCancel?:boolean;model?:string;reasoningEffort?:string;serviceTier?:string};
+export type Workspace = {mode:'live'|'demo';viewerId:string;members:Member[];ideas:Idea[];plans:Plan[];messages:ChatMessage[];chatThreads?:ChatThread[];suggestion:Suggestion|null;previousSuggestions?:Suggestion[];dateMemory?:string[];planningPreferences?:PlanningPreferences;ideaPreferences?:string[];dateCards?:DateCard[];dateDeck?:DateDeck;ideaSaveResult?:IdeaSaveResult;generatedIdea?:Pick<Idea,'title'|'notes'|'scale'> & {durationDays?:number;model?:string};availabilityNeedsUpdate:boolean;pushPublicKey:string|null;today:string;planDateSuggestions?:Record<string,{date:string|null;reason:'availability'|'constraints'|'duration'|null}>;researchJobs?:ResearchJob[];researchCancelResult?:'cancelled'|'finished';canInvitePartner?:boolean};
