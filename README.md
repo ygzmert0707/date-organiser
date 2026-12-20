@@ -2,25 +2,29 @@
 
 **A shared planner for couples who find out when they’re free at different times.**
 
-You both want a weekend away. Saturday works for both of you, but one of you is still waiting for Sunday’s rota. I wanted the planner to suggest something you could do on Saturday and keep the weekend idea alive without committing either of you to Sunday.
+[**Open the live app · Native Preview**](https://date-organiser-native-preview.ygzmert07.chatgpt.site) · Sign in to access your shared planner.
 
-I came up with Date Organiser, designed the interface and defined the scheduling algorithms and the rules for AI-assisted planning. I directed development and used AI to generate the code.
+“Would you like to go away this weekend?” and “Can you do Sunday?” sound like the same question. You might know the answer to the first one immediately and have to wait until Friday for your rota to answer the second.
 
-## One calendar, two different answers
+I wanted **“I’d love to”** to be a useful answer on its own.
 
-| Idea | Saturday | Sunday | What the planner can suggest |
-| --- | --- | --- | --- |
-| Lunch by the coast | Both free | — | Saturday lunch |
-| Overnight stay | Both free | One rota pending | Save the idea with the date open |
-| Overnight stay, after the rota arrives | Both free | Both free | A weekend away, if nothing else is booked |
+**My role** · I came up with Date Organiser, designed the interface and defined the scheduling algorithms and the rules for AI-assisted planning. I directed development and used AI to generate the code.
 
-*Illustrative scenario. These are alternative choices for the same weekend.*
+## What does a skip mean?
 
-I gave each person a way to say how far ahead they know their schedule. A blank day inside that period means they’re unavailable. Beyond it, the planner treats a blank day as unknown. That distinction lets a couple see whether they need to find another date or just wait for more information.
+Imagine you’ve saved a coastal walk together. It’s pouring outside and the walk comes up in Date Cards. You tap skip. Should it disappear from the list you both put together?
+
+I designed the interaction around the cost of getting that guess wrong. Skipping a new suggestion moves straight to the next card. Skipping a saved idea asks whether to keep it or delete it. That extra tap only appears when someone could lose something they cared enough to save.
+
+I applied the same thinking to a yes. You can **Save it to ideas**, **Make it a date**, or commit to the plan and **Leave date open**.
+
+## When a blank Sunday changes the recommendation
+
+Each person tells the planner how far ahead they know their schedule. Within that period, a blank day means unavailable. Beyond it, a blank day means unknown.
+
+If both people are free on Saturday and one is waiting for Sunday’s rota, the planner can suggest Saturday lunch by the coast. An overnight stay can wait for the rota. Nobody has to chase their partner for an answer they can’t give yet.
 
 ## Why a three-day trip counts once and blocks three days
-
-I had to answer two different questions about each booking. Does it occupy a day we need? And how many outings have we already planned close together?
 
 For availability, every day of a trip matters. For pacing, the whole trip counts as one outing. I used a rolling week so a Monday boundary wouldn’t hide a crowded weekend.
 
@@ -33,7 +37,7 @@ Consider a trip on **10–12 December** and dinner on **16 December**. Here’s 
 
 The 17th is free on both calendars. It still makes a poor automatic suggestion. I designed the planner to look ahead for a better gap, while keeping the final choice with the couple.
 
-## Where I let the AI make suggestions
+## What happens when the AI says a plan is ready too soon?
 
 I wanted the assistant to help with open-ended questions like where to go and what to do. The calendar rules decide which dates the app can recommend. That also means a request to find another free day can be answered without a model call.
 
